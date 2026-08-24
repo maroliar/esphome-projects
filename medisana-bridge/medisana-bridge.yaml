@@ -1,0 +1,139 @@
+substitutions:
+  name: medisana-bridge
+  friendly_name: Medisana BW360 Bridge
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: "yourname.medisana-bw360-bridge"
+    version: "1.0.0"
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf  # more robust BLE stack than arduino, less WiFi contention (see README)
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+esp32_ble_tracker:
+
+ble_client:
+  - mac_address: !secret bw360_mac_address
+    id: medisana_ble
+    on_connect:
+      then:
+        - logger.log: "BW360: connected, waiting for measurement burst"
+    on_disconnect:
+      then:
+        - logger.log: "BW360: disconnected"
+
+binary_sensor:
+  - platform: template
+    name: "BW360 Connected"
+    device_class: connectivity
+    lambda: |-
+      return id(medisana_ble).connected();
+
+sensor:
+  # Master sensor: parses the full payload and mirrors the fields into the
+  # template sensors below. Kept internal -- see README (ble_client disconnect bug).
+  - platform: ble_client
+    ble_client_id: medisana_ble
+    type: characteristic
+    service_uuid: "1810"
+    characteristic_uuid: "2a35"
+    notify: true
+    internal: true
+    id: bw360_raw_bp
+    accuracy_decimals: 0
+    lambda: |-
+      if (x.size() < 17) {
+        ESP_LOGW("medisana", "0x2A35 payload smaller than expected: %d bytes", x.size());
+        return {};
+      }
+
+      float systolic  = x[2] * 256 + x[1];
+      float diastolic = x[4] * 256 + x[3];
+      float pulse     = x[15] * 256 + x[14];
+      int year   = x[8] * 256 + x[7];
+      int month  = x[9];
+      int day    = x[10];
+      int hour   = x[11];
+      int minute = x[12];
+      int userid = x[16];
+
+      id(bw360_systolic).publish_state(systolic);
+      id(bw360_diastolic).publish_state(diastolic);
+      id(bw360_pulse).publish_state(pulse);
+      id(bw360_userid).publish_state(userid);
+
+      char buf[20];
+      snprintf(buf, sizeof(buf), "%04d-%02d-%02d %02d:%02d", year, month, day, hour, minute);
+      id(bw360_last_measurement).publish_state(buf);
+
+      return systolic;
+
+  - platform: template
+    name: "BW360 Systolic"
+    id: bw360_systolic
+    unit_of_measurement: "mmHg"
+    accuracy_decimals: 0
+
+  - platform: template
+    name: "BW360 Diastolic"
+    id: bw360_diastolic
+    unit_of_measurement: "mmHg"
+    accuracy_decimals: 0
+
+  - platform: template
+    name: "BW360 Pulse"
+    id: bw360_pulse
+    unit_of_measurement: "bpm"
+    accuracy_decimals: 0
+
+  - platform: template
+    name: "BW360 User ID"
+    id: bw360_userid
+    accuracy_decimals: 0
+
+  - platform: ble_client
+    ble_client_id: medisana_ble
+    type: characteristic
+    service_uuid: "180f"
+    characteristic_uuid: "2a19"
+    # notify: false (default) -- reads explicitly instead of waiting for notify (see README)
+    internal: true
+    id: bw360_raw_battery
+    accuracy_decimals: 0
+    lambda: |-
+      if (x.size() < 1) {
+        return {};
+      }
+      id(bw360_battery).publish_state(x[0]);
+      return x[0];
+
+  - platform: template
+    name: "BW360 Battery"
+    id: bw360_battery
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    device_class: battery
+
+text_sensor:
+  - platform: template
+    name: "BW360 Last Measurement"
+    id: bw360_last_measurement
+    icon: "mdi:calendar-clock"

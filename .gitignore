@@ -1,0 +1,5 @@
+# ESPHome build cache and generated firmware (any project subfolder)
+**/.esphome/
+
+# Real secrets - never commit; each project folder documents which keys it needs
+**/secrets.yaml
