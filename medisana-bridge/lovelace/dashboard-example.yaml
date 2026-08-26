@@ -1,0 +1,47 @@
+# Lovelace dashboard example for the medisana-bridge sensors.
+#
+# Requires the ApexCharts Card custom card, installed via HACS:
+# https://github.com/RomRider/apexcharts-card
+#
+# Entity IDs follow ESPHome's device-name + entity-name convention:
+# sensor.<device_slug>_<entity_slug>. The device's friendly_name is generic
+# ("Medisana Bridge") on purpose -- entities are prefixed per meter model
+# (bw360_...) so a second meter can share the same ESP32/device later
+# without name collisions. If your device's friendly_name differs, check
+# Settings > Devices & Services > Medisana Bridge > entities and adjust.
+
+type: vertical-stack
+cards:
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.medisana_bridge_bw360_systolic
+        name: Systolic
+      - type: tile
+        entity: sensor.medisana_bridge_bw360_diastolic
+        name: Diastolic
+      - type: tile
+        entity: sensor.medisana_bridge_bw360_pulse
+        name: Pulse
+      - type: tile
+        entity: sensor.medisana_bridge_bw360_battery
+        name: Battery
+      - type: tile
+        entity: sensor.medisana_bridge_bw360_user
+        name: User
+      - type: tile
+        entity: sensor.medisana_bridge_bw360_last_measurement
+        name: Last measurement
+
+  - type: custom:apexcharts-card
+    header:
+      show: true
+      title: Blood Pressure Trend
+    graph_span: 30d
+    series:
+      - entity: sensor.medisana_bridge_bw360_systolic
+        name: Systolic
+      - entity: sensor.medisana_bridge_bw360_diastolic
+        name: Diastolic

@@ -1,6 +1,6 @@
 substitutions:
   name: medisana-bridge
-  friendly_name: Medisana BW360 Bridge
+  friendly_name: Medisana Bridge
 
 esphome:
   name: ${name}
@@ -78,7 +78,8 @@ sensor:
       id(bw360_systolic).publish_state(systolic);
       id(bw360_diastolic).publish_state(diastolic);
       id(bw360_pulse).publish_state(pulse);
-      id(bw360_userid).publish_state(userid);
+      // BW360 encodes profiles as 0/1; confirmed empirically (see README)
+      id(bw360_userid).publish_state(userid == 0 ? "User 1" : "User 2");
 
       char buf[20];
       snprintf(buf, sizeof(buf), "%04d-%02d-%02d %02d:%02d", year, month, day, hour, minute);
@@ -102,11 +103,6 @@ sensor:
     name: "BW360 Pulse"
     id: bw360_pulse
     unit_of_measurement: "bpm"
-    accuracy_decimals: 0
-
-  - platform: template
-    name: "BW360 User ID"
-    id: bw360_userid
     accuracy_decimals: 0
 
   - platform: ble_client
@@ -137,3 +133,8 @@ text_sensor:
     name: "BW360 Last Measurement"
     id: bw360_last_measurement
     icon: "mdi:calendar-clock"
+
+  - platform: template
+    name: "BW360 User"
+    id: bw360_userid
+    icon: "mdi:account"

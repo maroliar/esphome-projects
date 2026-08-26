@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 760" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Medisana Bridge dashboard example (simulated data)</title>
+
+  <!-- background -->
+  <rect x="0" y="0" width="860" height="760" fill="#111111"/>
+
+  <!-- tile defs -->
+  <defs>
+    <g id="tile-shell">
+      <rect width="400" height="70" rx="10" fill="#1e1e1e"/>
+    </g>
+  </defs>
+
+  <!-- Row 1: Systolic / Diastolic -->
+  <g transform="translate(20,20)">
+    <use href="#tile-shell"/>
+    <!-- eye icon -->
+    <g transform="translate(20,22)" fill="none" stroke="#8ca0b3" stroke-width="2">
+      <path d="M2 13 C7 3, 19 3, 24 13 C19 23, 7 23, 2 13 Z"/>
+      <circle cx="13" cy="13" r="4"/>
+    </g>
+    <text x="56" y="28" fill="#c3c2b7" font-size="15">Systolic</text>
+    <text x="56" y="50" fill="#ffffff" font-size="20" font-weight="600">118 mmHg</text>
+  </g>
+  <g transform="translate(440,20)">
+    <use href="#tile-shell"/>
+    <g transform="translate(20,22)" fill="none" stroke="#8ca0b3" stroke-width="2">
+      <path d="M2 13 C7 3, 19 3, 24 13 C19 23, 7 23, 2 13 Z"/>
+      <circle cx="13" cy="13" r="4"/>
+    </g>
+    <text x="56" y="28" fill="#c3c2b7" font-size="15">Diastolic</text>
+    <text x="56" y="50" fill="#ffffff" font-size="20" font-weight="600">76 mmHg</text>
+  </g>
+
+  <!-- Row 2: Pulse / Battery -->
+  <g transform="translate(20,104)">
+    <use href="#tile-shell"/>
+    <g transform="translate(20,22)" fill="none" stroke="#8ca0b3" stroke-width="2">
+      <path d="M2 13 C7 3, 19 3, 24 13 C19 23, 7 23, 2 13 Z"/>
+      <circle cx="13" cy="13" r="4"/>
+    </g>
+    <text x="56" y="28" fill="#c3c2b7" font-size="15">Pulse</text>
+    <text x="56" y="50" fill="#ffffff" font-size="20" font-weight="600">68 bpm</text>
+  </g>
+  <g transform="translate(440,104)">
+    <use href="#tile-shell"/>
+    <g transform="translate(22,20)" fill="none" stroke="#5fb86a" stroke-width="2">
+      <rect x="0" y="4" width="18" height="10" rx="2"/>
+      <rect x="18" y="7" width="3" height="4" fill="#5fb86a" stroke="none"/>
+      <rect x="2" y="6" width="10" height="6" fill="#5fb86a" stroke="none"/>
+    </g>
+    <text x="56" y="28" fill="#c3c2b7" font-size="15">Battery</text>
+    <text x="56" y="50" fill="#ffffff" font-size="20" font-weight="600">82%</text>
+  </g>
+
+  <!-- Row 3: User / Last measurement -->
+  <g transform="translate(20,188)">
+    <use href="#tile-shell"/>
+    <g transform="translate(20,20)" fill="#8ca0b3">
+      <circle cx="13" cy="7" r="6"/>
+      <path d="M2 26 C2 17, 24 17, 24 26 Z"/>
+    </g>
+    <text x="56" y="28" fill="#c3c2b7" font-size="15">User</text>
+    <text x="56" y="50" fill="#ffffff" font-size="20" font-weight="600">User 1</text>
+  </g>
+  <g transform="translate(440,188)">
+    <use href="#tile-shell"/>
+    <g transform="translate(19,20)" fill="none" stroke="#8ca0b3" stroke-width="2">
+      <rect x="0" y="2" width="24" height="22" rx="3"/>
+      <line x1="0" y1="9" x2="24" y2="9"/>
+      <line x1="6" y1="0" x2="6" y2="4"/>
+      <line x1="18" y1="0" x2="18" y2="4"/>
+      <circle cx="16" cy="17" r="3.5"/>
+      <line x1="16" y1="15" x2="16" y2="17"/>
+      <line x1="16" y1="17" x2="17.5" y2="18"/>
+    </g>
+    <text x="56" y="28" fill="#c3c2b7" font-size="15">Last measurement</text>
+    <text x="56" y="50" fill="#ffffff" font-size="18" font-weight="600">2026-08-20 07:15</text>
+  </g>
+
+  <!-- chart card panel: separate card, like Lovelace renders the apexcharts-card
+       card below the tile grid card -->
+  <rect x="20" y="278" width="820" height="460" rx="12" fill="#1a1a1a" stroke="#2c2c2a" stroke-width="1"/>
+
+  <!-- chart title -->
+  <text x="40" y="312" fill="#c3c2b7" font-size="16" font-weight="600">Blood Pressure Trend</text>
+
+  <!-- gridlines + y labels -->
+  <g stroke="#2c2c2a" stroke-width="1" stroke-dasharray="3,4">
+    <line x1="70" y1="348" x2="820" y2="348"/>
+    <line x1="70" y1="428" x2="820" y2="428"/>
+    <line x1="70" y1="508" x2="820" y2="508"/>
+    <line x1="70" y1="588" x2="820" y2="588"/>
+  </g>
+  <line x1="70" y1="668" x2="820" y2="668" stroke="#383835" stroke-width="1"/>
+  <g fill="#898781" font-size="12" text-anchor="end">
+    <text x="60" y="352">140</text>
+    <text x="60" y="432">120</text>
+    <text x="60" y="512">100</text>
+    <text x="60" y="592">80</text>
+    <text x="60" y="672">60</text>
+  </g>
+
+  <!-- x axis labels -->
+  <g fill="#898781" font-size="11" text-anchor="middle">
+    <text x="70" y="686">15 Jul</text>
+    <text x="177" y="686">20 Jul</text>
+    <text x="284" y="686">25 Jul</text>
+    <text x="391" y="686">30 Jul</text>
+    <text x="499" y="686">04 Aug</text>
+    <text x="606" y="686">09 Aug</text>
+    <text x="713" y="686">14 Aug</text>
+    <text x="820" y="686">19 Aug</text>
+  </g>
+
+  <!-- diastolic line (blue, dark-mode categorical slot 1) -->
+  <polyline points="70,596 177,604 284,588 391,600 499,612 606,604 713,596 820,608"
+            fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#3987e5">
+    <circle cx="70" cy="596" r="4"/><circle cx="177" cy="604" r="4"/><circle cx="284" cy="588" r="4"/>
+    <circle cx="391" cy="600" r="4"/><circle cx="499" cy="612" r="4"/><circle cx="606" cy="604" r="4"/>
+    <circle cx="713" cy="596" r="4"/><circle cx="820" cy="608" r="4"/>
+  </g>
+
+  <!-- systolic line (orange, dark-mode categorical slot 2) -->
+  <polyline points="70,420 177,436 284,408 391,428 499,444 606,432 713,424 820,440"
+            fill="none" stroke="#d95926" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#d95926">
+    <circle cx="70" cy="420" r="4"/><circle cx="177" cy="436" r="4"/><circle cx="284" cy="408" r="4"/>
+    <circle cx="391" cy="428" r="4"/><circle cx="499" cy="444" r="4"/><circle cx="606" cy="432" r="4"/>
+    <circle cx="713" cy="424" r="4"/><circle cx="820" cy="440" r="4"/>
+  </g>
+
+  <!-- legend -->
+  <g font-size="14">
+    <circle cx="320" cy="716" r="5" fill="#d95926"/>
+    <text x="332" y="721" fill="#c3c2b7">Systolic: <tspan fill="#ffffff" font-weight="600">118 mmHg</tspan></text>
+    <circle cx="490" cy="716" r="5" fill="#3987e5"/>
+    <text x="502" y="721" fill="#c3c2b7">Diastolic: <tspan fill="#ffffff" font-weight="600">76 mmHg</tspan></text>
+  </g>
+
+  <text x="800" y="716" fill="#52514e" font-size="11" text-anchor="end" font-style="italic">simulated data</text>
+</svg>

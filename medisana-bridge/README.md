@@ -39,7 +39,7 @@ device's exponent is always 0).
 | 3-4 | diastolic (`data[4]*256 + data[3]`, mmHg) |
 | 7-12 | timestamp (year/month/day/hour/minute) |
 | 14-15 | pulse (`data[15]*256 + data[14]`, bpm) |
-| 16 | user id (0 = User 1; User 2's value not confirmed yet) |
+| 16 | user id (0 = User 1, 1 = User 2, confirmed empirically) |
 
 </details>
 
@@ -58,11 +58,22 @@ device's exponent is always 0).
 ## Status
 
 Working: connecting within the short window, systolic/diastolic/pulse,
-measurement timestamp, battery. Open: confirming the user id value for the
-second profile.
+measurement timestamp, battery, user profile.
 
 ## Usage
 
 Set `bw360_mac_address` in your `secrets.yaml` to your own device's MAC — find
 it with nRF Connect or a similar BLE scanner app. Adjust `esp32.board` if your
 hardware isn't a generic ESP32.
+
+## Dashboard
+
+`lovelace/dashboard-example.yaml` has a Lovelace example: a row of
+`tile` cards for the latest reading, plus a systolic/diastolic trend line
+using [ApexCharts Card](https://github.com/RomRider/apexcharts-card) (install
+via HACS — it's not a built-in Home Assistant card). Entity IDs in the example
+will likely need adjusting to match your own instance.
+
+<p align="center">
+  <img src="lovelace/dashboard-preview.svg" alt="Dashboard preview" width="60%">
+</p>
